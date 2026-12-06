@@ -26,6 +26,7 @@
     "braces": "3.0.3",
     "flatted": "3.4.2",
     "js-yaml": "4.3.2",
-    "micromatch": "4.0.8"
+    "micromatch": "4.0.8",
+    "glob": "14.0.6"
   }
 }
