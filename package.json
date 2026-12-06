@@ -23,6 +23,7 @@
   "overrides": {
     "cross-spawn": "7.1.1",
     "brace-expansion": "1.1.21",
-    "braces": "3.0.3"
+    "braces": "3.0.3",
+    "flatted": "3.4.2"
   }
 }
