@@ -9,19 +9,25 @@
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "format": "oxfmt",
-    "format:check": "oxfmt --check"
+    "format:check": "oxfmt --check",
+    "dev:vinext": "vite dev --port 3001",
+    "build:vinext": "vite build",
+    "start:vinext": "vite preview",
+    "deploy:vinext": "vinext-cloudflare deploy"
   },
   "dependencies": {
-    "@types/node": "20.6.0",
-    "@types/react": "18.2.21",
-    "@types/react-dom": "18.2.7",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "eslint": "8.49.0",
     "eslint-config-next": "13.4.19",
     "next": "15.5.29",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "react-icons": "^4.11.0",
-    "typescript": "5.2.2"
+    "typescript": "5.2.2",
+    "vinext": "latest",
+    "@vinext/cloudflare": "latest"
   },
   "overrides": {
     "cross-spawn": "7.1.1",
@@ -40,6 +46,16 @@
   },
   "devDependencies": {
     "oxfmt": "^0.81.0",
-    "oxlint": "^1.96.0"
+    "oxlint": "^1.96.0",
+    "vite": "8.3.0",
+    "@vitejs/plugin-react": "latest",
+    "@cloudflare/vite-plugin": "^2.0.0-rc.0",
+    "cf": "latest",
+    "vite-css-modules": "latest",
+    "postcss": "8.5.23"
+  },
+  "type": "module",
+  "allowScripts": {
+    "workerd@1.20261203.1": true
   }
 }

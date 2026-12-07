@@ -15,34 +15,39 @@ export default function Home() {
 
   const [autocomp, setAutocomp] = useState<string[]>([]);
   const [data, setData] = useState<any>(null);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch(
-      `https://api.weatherapi.com/v1/forecast.json?key=${process.env.NEXT_PUBLIC_KEY}&q=${loc}&days=3`
-    )
+    setError(null);
+    fetch(`/api/forecast?q=${encodeURIComponent(loc)}&days=3`)
       .then((a) => a.json())
       .then((d) => {
-        setData(d);
-      });
+        if (d && d.error) {
+          setError(d.error.message || "Failed to load weather");
+          setData(null);
+        } else {
+          setData(d);
+        }
+      })
+      .catch(() => setError("Failed to load weather"));
   }, [loc]);
 
   useEffect(() => {
     if(input == '' || !input) return;
-    fetch(
-      `https://api.weatherapi.com/v1/search.json?key=${process.env.NEXT_PUBLIC_KEY}&q=${input}`
-    )
+    fetch(`/api/search?q=${encodeURIComponent(input)}`)
       .then((a) => a.json())
       .then((d) => {
         const arr: string[] = [];
 
-        if (d[0]) {
+        if (Array.isArray(d) && d[0]) {
           d.forEach((obj: autoComplete) => {
             arr.push(obj.name);
           });
         }
 
         setAutocomp(arr);
-      });
+      })
+      .catch(() => setAutocomp([]));
   }, [input]);
 
   return (
@@ -185,6 +190,8 @@ export default function Home() {
                 </div>
               </div>
             </div>
+          ) : error ? (
+            <h1 style={{ color: "var(--accent)" }}>{error}</h1>
           ) : (
             <h1 style={{ color: "var(--accent)" }}>Loading..</h1>
           )}
